@@ -212,10 +212,9 @@
       </div>
 
       <!-- Музыка уровня (запускается по клику/тапу) -->
-      <audio id="bg-music" loop style="display:none;">
-        <source src="music-level1.mp3" type="audio/mpeg">
-        Ваш браузер не поддерживает аудио.
-      </audio>
+      <audio id="bg-music" loop preload="auto" style="display:none;">
+  <source src="music-level1.mp3" type="audio/mpeg">
+</audio>
 
       <div class="footer">
         <span class="arrow">▶</span>
@@ -226,30 +225,32 @@
 
   <!-- Оверлей "нажми чтобы начать" -->
   <div class="start-overlay" id="startOverlay">
-    <div class="start-box">
-      ▶ НАЖМИ, ЧТОБЫ НАЧАТЬ
-    </div>
+    <button class="start-box" id="startButton">
+  ▶ НАЖМИ, ЧТОБЫ НАЧАТЬ
+</button>
   </div>
 
-  <script>
-    (function() {
-      const music = document.getElementById('bg-music');
-      const overlay = document.getElementById('startOverlay');
+<script>
+  (function() {
+    const music   = document.getElementById('bg-music');
+    const overlay = document.getElementById('startOverlay');
+    const startBtn = document.getElementById('startButton');
 
-      function startAudio() {
-        if (music) {
-          music.play().catch(() => {});
-        }
-        if (overlay) {
-          overlay.style.display = 'none';
-        }
-        window.removeEventListener('click', startAudio);
-        window.removeEventListener('touchstart', startAudio);
+    if (!startBtn) return;
+
+    function startAudio() {
+      if (music) {
+        music.muted = false;
+        music.volume = 1.0;
+        music.play().catch(() => {});
       }
+      if (overlay) {
+        overlay.style.display = 'none';
+      }
+    }
 
-      window.addEventListener('click', startAudio);
-      window.addEventListener('touchstart', startAudio);
-    })();
-  </script>
-</body>
-</html>
+    // Для телефонов и ПК
+    startBtn.addEventListener('touchstart', startAudio, { once: true });
+    startBtn.addEventListener('click', startAudio, { once: true });
+  })();
+</script>
