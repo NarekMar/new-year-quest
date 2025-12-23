@@ -146,6 +146,8 @@
       font-size: 10px;
       box-shadow: 0 0 18px #0ff;
       animation: start-blink 1.2s steps(2, start) infinite;
+      text-align: center;
+      cursor: pointer;
     }
 
     @keyframes start-blink {
@@ -184,9 +186,9 @@
         Награда разблокирована:<br />
         🎁 НОВОГОДНИЙ ПОДАРОК
         <br /><br />
-        Ты прошёл(ла) все уровни,<br />
-        собрал(а) всё новогоднее настроение<br />
-        и официально завершил(а)<br />
+        Ты прошёл все уровни,<br />
+        собрал всё новогоднее настроение<br />
+        и официально завершил<br />
         этот квест.
         <br /><br />
         ▶ Забирай свой лут и наслаждайся праздником.
@@ -196,7 +198,7 @@
         Подсказка: подарок должен быть прямо рядом с этим QR-кодом.
       </div>
 
-      <audio id="bg-music" loop style="display:none;">
+      <audio id="bg-music" loop preload="auto" style="display:none;">
         <source src="music-level6.mp3" type="audio/mpeg">
         Ваш браузер не поддерживает аудио.
       </audio>
@@ -208,29 +210,32 @@
   </div>
 
   <div class="start-overlay" id="startOverlay">
-    <div class="start-box">
+    <button class="start-box" id="startButton">
       ▶ НАЖМИ, ЧТОБЫ ПРОСЛУШАТЬ ФИНАЛ
-    </div>
+    </button>
   </div>
 
   <script>
     (function() {
-      const music = document.getElementById('bg-music');
+      const music   = document.getElementById('bg-music');
       const overlay = document.getElementById('startOverlay');
+      const startBtn = document.getElementById('startButton');
+
+      if (!startBtn) return;
 
       function startAudio() {
         if (music) {
+          music.muted = false;
+          music.volume = 1.0;
           music.play().catch(() => {});
         }
         if (overlay) {
           overlay.style.display = 'none';
         }
-        window.removeEventListener('click', startAudio);
-        window.removeEventListener('touchstart', startAudio);
       }
 
-      window.addEventListener('click', startAudio);
-      window.addEventListener('touchstart', startAudio);
+      startBtn.addEventListener('touchstart', startAudio, { once: true });
+      startBtn.addEventListener('click', startAudio, { once: true });
     })();
   </script>
 </body>

@@ -164,6 +164,8 @@
       font-size: 10px;
       box-shadow: 0 0 18px #0ff;
       animation: start-blink 1.2s steps(2, start) infinite;
+      text-align: center;
+      cursor: pointer;
     }
 
     @keyframes start-blink {
@@ -211,10 +213,11 @@
         Подсказка: начни с ёлки.
       </div>
 
-      <!-- Музыка уровня (запускается по клику/тапу) -->
+      <!-- Музыка уровня -->
       <audio id="bg-music" loop preload="auto" style="display:none;">
-  <source src="music-level1.mp3" type="audio/mpeg">
-</audio>
+        <source src="music-level1.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио.
+      </audio>
 
       <div class="footer">
         <span class="arrow">▶</span>
@@ -226,31 +229,32 @@
   <!-- Оверлей "нажми чтобы начать" -->
   <div class="start-overlay" id="startOverlay">
     <button class="start-box" id="startButton">
-  ▶ НАЖМИ, ЧТОБЫ НАЧАТЬ
-</button>
+      ▶ НАЖМИ, ЧТОБЫ НАЧАТЬ
+    </button>
   </div>
 
-<script>
-  (function() {
-    const music   = document.getElementById('bg-music');
-    const overlay = document.getElementById('startOverlay');
-    const startBtn = document.getElementById('startButton');
+  <script>
+    (function() {
+      const music   = document.getElementById('bg-music');
+      const overlay = document.getElementById('startOverlay');
+      const startBtn = document.getElementById('startButton');
 
-    if (!startBtn) return;
+      if (!startBtn) return;
 
-    function startAudio() {
-      if (music) {
-        music.muted = false;
-        music.volume = 1.0;
-        music.play().catch(() => {});
+      function startAudio() {
+        if (music) {
+          music.muted = false;
+          music.volume = 1.0;
+          music.play().catch(() => {});
+        }
+        if (overlay) {
+          overlay.style.display = 'none';
+        }
       }
-      if (overlay) {
-        overlay.style.display = 'none';
-      }
-    }
 
-    // Для телефонов и ПК
-    startBtn.addEventListener('touchstart', startAudio, { once: true });
-    startBtn.addEventListener('click', startAudio, { once: true });
-  })();
-</script>
+      startBtn.addEventListener('touchstart', startAudio, { once: true });
+      startBtn.addEventListener('click', startAudio, { once: true });
+    })();
+  </script>
+</body>
+</html>
