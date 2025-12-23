@@ -233,28 +233,33 @@
     </button>
   </div>
 
-  <script>
-    (function() {
-      const music   = document.getElementById('bg-music');
-      const overlay = document.getElementById('startOverlay');
-      const startBtn = document.getElementById('startButton');
+<script>
+  (function() {
+    const music   = document.getElementById('bg-music');
+    const overlay = document.getElementById('startOverlay');
+    const startBtn = document.getElementById('startButton');
 
-      if (!startBtn) return;
+    if (!startBtn) return;
 
-      function startAudio() {
-        if (music) {
-          music.muted = false;
-          music.volume = 1.0;
-          music.play().catch(() => {});
-        }
-        if (overlay) {
-          overlay.style.display = 'none';
-        }
+    function startAudio() {
+      if (music) {
+        music.muted = false;
+        music.volume = 1.0;
+        music.play().then(() => {
+          // всё ок, музыка пошла
+        }).catch(() => {
+          // браузер не дал запустить автоматически — показываем плеер
+          music.style.display = 'block';
+          music.controls = true;
+        });
       }
+      if (overlay) {
+        overlay.style.display = 'none';
+      }
+    }
 
-      startBtn.addEventListener('touchstart', startAudio, { once: true });
-      startBtn.addEventListener('click', startAudio, { once: true });
-    })();
-  </script>
-</body>
-</html>
+    startBtn.addEventListener('touchstart', startAudio, { once: true });
+    startBtn.addEventListener('click', startAudio, { once: true });
+  })();
+</script>
+
